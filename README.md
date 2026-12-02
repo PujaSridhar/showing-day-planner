@@ -55,7 +55,7 @@ Forecasts are cached in Supabase (`weather_cache`, one row per city).
 
 ## Failing gracefully
 
-- **Open-Meteo down or slow** (8-second timeout): if a forecast under 24 hours old is cached, it's shown with a clear "showing the forecast from 2:15 PM" banner. Otherwise the page says the weather service can't be reached, with a **Try again** button. Saved showings still load and can still be added; they just say the forecast couldn't be checked.
+- **Open-Meteo down or slow** (8-second timeout): if a forecast under 24 hours old is cached, it's shown with a banner saying live weather is unavailable and which time the forecast is from. Otherwise the page says the weather service can't be reached, with a **Try again** button. Saved showings still load and can still be added; they just say the forecast couldn't be checked.
 - **A response in the wrong shape or time zone** is refused rather than shown with every slot shifted.
 - **Bad input** gets a message under the field it's about. Double-booking the same address and slot is refused.
 - **No full-access keys in the browser.** The browser only talks to this app's own API routes; only the server holds the database connection. Row-level security is on with no policies, so Supabase's public `anon` key can't read or write these tables even if someone tried.
@@ -72,4 +72,4 @@ I built this with Claude (Claude Code): it wrote most of the code, tests and thi
 
 - **Its own scoring didn't match its own rule.** The comment said "rain likely on its own drops a slot to Fair", but the weights only took it to 60, which is Good. A test written from the rule caught it, and the rain and snow penalties were raised.
 - **The booking form used the wrong "today".** The page is pre-rendered when the app is built, so the earliest bookable date was frozen at the build date. It now works out today in the browser after the page loads.
-- **It couldn't test against the live API.** Open-Meteo was blocked from the environment it ran in, so the response parser was written from Open-Meteo's documentation and tested with fixtures. I checked it against the live API after deploying.
+- **It couldn't test against the live API.** Open-Meteo was blocked from the environment it ran in, so the response parser was written from Open-Meteo's documentation and tested with fixtures in the same format. The deployed app is where it first met live data.

@@ -195,3 +195,25 @@ describe("compareWithBooking: flagging showings whose forecast turned bad", () =
     expect(compareWithBooking(90, "great", slotForecast(forecast({}), "2027-01-20", 14)).kind).toBe("no_forecast");
   });
 });
+
+describe("day header rain", () => {
+  const D5 = "2026-12-05";
+  it("reports the rain chance during showing hours, and flags wet weather that misses them", () => {
+    const f = makeForecast(
+      D5,
+      1,
+      { [`${D5}T02:00`]: { precipProb: 93 }, [`${D5}T03:00`]: { precipProb: 93 } },
+      { [D5]: { code: 61, precipProbMax: 93 } },
+    );
+    const d = buildWeek(f, { date: D5, hour: 8, minute: 0 }).days[0];
+    expect(d.showingRainMax).toBe(0);
+    expect(d.summary).toBe("Rain outside showing hours");
+  });
+
+  it("keeps the plain summary when rain falls during showing hours", () => {
+    const f = makeForecast(D5, 1, { [`${D5}T14:00`]: { precipProb: 80 } }, { [D5]: { code: 61, precipProbMax: 80 } });
+    const d = buildWeek(f, { date: D5, hour: 8, minute: 0 }).days[0];
+    expect(d.showingRainMax).toBe(80);
+    expect(d.summary).toBe("Rain");
+  });
+});

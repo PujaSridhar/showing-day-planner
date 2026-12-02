@@ -195,7 +195,9 @@ function DayCard({ day, sortBest, onBook }: { day: DayView; sortBest: boolean; o
           <div className="muted">
             <span aria-hidden="true">{day.icon}</span> {day.summary}
             {day.high !== null && day.low !== null && ` · ${day.high}° / ${day.low}°`}
-            {day.precipProbMax !== null && ` · ${day.precipProbMax}% rain`}
+            {day.showingRainMax !== null
+              ? ` · ${day.showingRainMax}% rain 10 AM–6 PM`
+              : day.precipProbMax !== null && ` · ${day.precipProbMax}% rain`}
             {day.sunset && ` · sunset ${day.sunset}`}
           </div>
         </div>

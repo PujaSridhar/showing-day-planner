@@ -30,7 +30,8 @@ export type DayView = {
   icon: string;
   high: number | null;
   low: number | null;
-  precipProbMax: number | null;
+  precipProbMax: number | null; // whole day, overnight included
+  showingRainMax: number | null; // highest hourly rain chance from 10 AM to 6 PM
   sunset: string | null; // "4:43 PM"
   slots: SlotScore[]; // in time order; past slots left out
   best: SlotScore | null;
@@ -217,15 +218,22 @@ export function buildWeek(forecast: Forecast, now: LocalNow): WeekView {
       .map((start) => scoreSlot(date, start, hoursForSlot(forecast, date, start), daily))
       .filter((s): s is SlotScore => s !== null);
     const { text, icon } = describeCode(daily.code);
+    const showingHours = SLOT_STARTS.flatMap((start) => hoursForSlot(forecast, date, start));
+    const showingProbs = showingHours.map((h) => h.precipProb).filter((p): p is number => p !== null);
 
     days.push({
       date,
       label: i === 0 ? `Today, ${formatDay(date).split(", ")[1]}` : formatDay(date),
-      summary: text,
+      // The daily code covers all 24 hours. If the wet weather misses the showing hours, say so.
+      summary:
+        daily.code !== null && daily.code >= 51 && showingProbs.length && Math.max(...showingProbs) < 30
+          ? `${text} outside showing hours`
+          : text,
       icon,
       high: daily.high === null ? null : round(daily.high),
       low: daily.low === null ? null : round(daily.low),
       precipProbMax: daily.precipProbMax,
+      showingRainMax: showingProbs.length ? round(Math.max(...showingProbs)) : null,
       sunset: daily.sunset ? formatClock(daily.sunset.slice(11, 16)) : null,
       slots,
       best: slots.length ? [...slots].sort(bySlotQuality)[0] : null,

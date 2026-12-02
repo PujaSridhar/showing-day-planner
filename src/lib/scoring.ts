@@ -102,13 +102,13 @@ export function scoreSlot(date: string, start: SlotStart, hours: HourlyPoint[], 
   // 1. Precipitation: describe and penalise the worst thing that's likely.
   let wet = "Dry";
   if (codes.some(isThunder)) {
-    penalty += 45;
+    penalty += 55;
     wet = "Thunderstorms";
   } else if (codes.some(isFreezing)) {
-    penalty += 45;
+    penalty += 55;
     wet = "Freezing rain, icy";
   } else if (snowCm >= 1) {
-    penalty += 40;
+    penalty += 45;
     wet = `Snow, about ${snowCm >= 1.5 ? round(snowCm) : 1} cm`;
   } else if (snowCm >= 0.2) {
     penalty += 25;
@@ -117,7 +117,7 @@ export function scoreSlot(date: string, start: SlotStart, hours: HourlyPoint[], 
     penalty += 12;
     wet = `Flurries possible (${round(precipProb)}%)`;
   } else if (precipProb >= 70 || precipMm >= 2) {
-    penalty += 40;
+    penalty += 45;
     wet = `Rain likely (${round(precipProb)}%)`;
   } else if (precipProb >= 50 || precipMm >= 0.5) {
     penalty += 28;

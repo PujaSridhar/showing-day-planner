@@ -17,7 +17,7 @@ No API key is needed for Open-Meteo, and there is no login.
 
 **Tests:** `npm test`. The recommendation logic, time handling, Open-Meteo parsing and the caching rules are unit tests that always run. Integration tests call every API route against a real Postgres with Open-Meteo faked, so they can check things like "only one call per hour" and "a showing that turned rainy gets flagged". Point them at a throwaway database: `TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/planner_test npm test`. GitHub Actions runs everything, plus a type-check and a production build, on every push.
 
-**Deploy:** create a Supabase project and run the migration in its SQL editor, import this repo on Vercel, and set `DATABASE_URL`. That's the only secret, and it is only ever used on the server.
+**Deploy:** create a Supabase project and run the migration in its SQL editor, then import this repo on Vercel. Connect the two with Supabase's Vercel integration (it sets `POSTGRES_URL`, which the app picks up) or set `DATABASE_URL` yourself to Supabase's transaction pooler string. That's the only secret the app uses, and only ever on the server.
 
 ## How it works
 

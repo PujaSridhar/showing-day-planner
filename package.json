@@ -1,0 +1,29 @@
+{
+  "name": "showing-day-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Recommends the best days and times for property showings in the GTA from live weather (White & Gold AI Solutions take-home, Task 2)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:migrate": "node scripts/migrate.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "next": "16.4.6",
+    "postgres": "^3.4.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5",
+    "vitest": "^5"
+  }
+}

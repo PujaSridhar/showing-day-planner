@@ -2,7 +2,7 @@
 
 A one-page app for GTA real estate agents: pick a city and it ranks the next 7 days, and each 2-hour showing slot, by how good the weather will be for a showing, in plain English ("Dry and 12°C, light wind"). Agents can save showings, and the list warns them when a saved showing's forecast has turned bad since they booked it.
 
-**Live:** `<VERCEL_URL>` · **Stack:** Next.js 16 (App Router), TypeScript, Postgres on Supabase, Open-Meteo, Vitest
+**Live:** https://showing-day-planner-xi.vercel.app · **Stack:** Next.js 16 (App Router), TypeScript, Postgres on Supabase, Open-Meteo, Vitest
 
 ## Run it locally
 
